@@ -1,7 +1,10 @@
 // Tests del script del blog: `npm run test:blog` (runner nativo de Node)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BlogError, blogLlmsSection, buildFeed, buildSitemap, markdownToHtml, slugifyHeading, splitFrontmatter, updateLlms, validateFrontmatter } from './build-blog.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { BlogError, blogLlmsSection, buildFeed, buildSitemap, imageSize, markdownToHtml, slugifyHeading, splitFrontmatter, updateLlms, validateFrontmatter } from './build-blog.mjs';
 
 const ok = { title: 'T', description: 'D', date: '2026-12-01' };
 const validate = (data, slug = 'mi-entrada') => validateFrontmatter(data, slug, `${slug}/es.md`, null);
@@ -43,7 +46,10 @@ test('markdown: ids de títulos, links externos, imágenes y código', () => {
   assert.match(html, /<h3 id="seccion">/);
   assert.match(html, /<a href="https:\/\/a\.com" target="_blank" rel="noopener">ext<\/a>/);
   assert.match(html, /<a href="\/es\/blog">int<\/a>/);
-  assert.match(html, /<img src="\/es\/blog\/x\/foto\.png" alt="alt" loading="lazy"/);
+  assert.match(html, /<figure><img src="\/es\/blog\/x\/foto\.png" alt="alt" loading="lazy"/);
+  const fig = markdownToHtml('![alt](foto.png "Un epígrafe")\n\nTexto con ![inline](b.png) al medio.', { slug: 'x', lang: 'es-AR' });
+  assert.match(fig, /<figure><img [^>]+><figcaption>Un epígrafe<\/figcaption><\/figure>/);
+  assert.match(fig, /<p>Texto con <img src="\/es\/blog\/x\/b\.png" alt="inline"/);
   assert.match(html, /<pre><code class="language-ts">const a = &quot;&lt;b&gt;&quot;;/);
 });
 
@@ -83,4 +89,19 @@ test('feed RSS por idioma y sección de llms.txt entre marcadores', () => {
   assert.ok(updateLlms(once, []).startsWith('# X\n\n## Sitio\n\n- a\n\n'));
   assert.equal(updateLlms(once, []).includes('/blog/a'), false);
   assert.ok(blogLlmsSection(posts).includes('/en/blog/b'));
+});
+
+test('imageSize: lee ancho y alto de PNG y JPEG', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blog-img-'));
+  const png = Buffer.alloc(33);
+  png.writeUInt32BE(0x89504e47, 0);
+  png.writeUInt32BE(640, 16);
+  png.writeUInt32BE(480, 20);
+  fs.writeFileSync(path.join(dir, 'a.png'), png);
+  // SOI + APP0 (largo 4) + SOF0 con alto 300 y ancho 1200
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x2c, 0x04, 0xb0, 0x03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  fs.writeFileSync(path.join(dir, 'b.jpg'), jpg);
+  assert.deepEqual(imageSize(path.join(dir, 'a.png')), { width: 640, height: 480 });
+  assert.deepEqual(imageSize(path.join(dir, 'b.jpg')), { width: 1200, height: 300 });
+  assert.equal(imageSize(path.join(dir, 'no-existe.png')), null);
 });

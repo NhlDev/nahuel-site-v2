@@ -2,87 +2,88 @@
 title: "Issuing ARCA invoices from an AI agent: how I built it with MCP"
 description: "How Comprobado's MCP server lets an AI agent issue and query ARCA e-invoices without double-invoicing or making up amounts."
 date: 2026-12-11
-tags: [comprobado, mcp, arca, ai]
-draft: true
+tags: [comprobado, mcp, arca, ia]
+cover: cover.jpg
+draft: false
 ---
 
-When I first thought about letting an AI agent issue electronic invoices, what bothered me was the asymmetry: an invoice with a CAE (the authorization code ARCA, Argentina's tax authority, returns) cannot be undone. If the model gets an amount wrong or repeats a call, there is no "undo" — there is a credit note and an awkward conversation with the accountant. So the integration between [Comprobado](https://comprobado.com.ar/) (formerly ArcaSuite) and AI agents started from there: not from what the agent *can* do, but from what it *should not be able to* do badly.
+In Argentina, an invoice that ARCA (the tax agency, formerly AFIP) has authorized with a CAE code can't be deleted. If it's wrong, you issue a credit note and explain to your accountant what happened. That was on my mind when I started letting AI agents issue invoices through [Comprobado](https://comprobado.com.ar/) (formerly ArcaSuite), so the first thing I asked was what the agent should never be able to get wrong.
 
-Here is how Comprobado's MCP server ended up, which decisions I made and why. It is the technical version of what the [case study page](/en/projects/comprobado) summarizes.
+This post covers how the MCP server ended up and why. The product summary is on the [case study page](/en/projects/comprobado).
 
-## Why MCP and not just a REST API
+![The "Ventajas" (benefits) section of Comprobado's landing page, in Spanish, with four cards: readable errors, never invoices twice, a safe sandbox and protected data](ventajas-comprobado.jpg "What Comprobado's landing page (in Spanish) promises anyone who invoices. This post is about keeping those promises when the one invoicing is an agent.")
 
-Comprobado already has a REST API for integrating systems. An agent could use it, but it would have to read the docs, build requests by hand and work out the order of calls on its own. MCP (Model Context Protocol) solves a different problem: it gives the agent a catalog of tools with names, parameters and descriptions that clients like Claude, Cursor, VS Code or a custom agent already know how to call.
+## Why MCP when there was already an API
 
-The practical benefit is that I can design tools for an agent rather than for a developer. One tool can return errors already explained in plain language, another can be the one you call first to learn which tax status and environment you are operating in. The product guide lists around thirty tools, but the core is small.
+Comprobado has a REST API, and an agent could use it. But it would have to read the docs, build the requests and guess the order of the calls. MCP (Model Context Protocol) gives the agent a catalog of tools with names, parameters and descriptions, and clients like Claude, Cursor or VS Code already know how to call them.
 
-The server lives in the same API (`POST /mcp`, Streamable HTTP transport, no server-side session) and goes through the same rules as the REST API: the account must be active, the taxpayer enabled and the monthly quota available.
+That meant I could design the tools for the agent. For example, there's one you call first to get the taxpayer's VAT status and whether you're in the testing or production environment, and errors come back already explained. The guide lists about thirty tools, but issuing an invoice only takes a few.
 
-## The tools that matter
+The server lives in the same API (`POST /mcp`, Streamable HTTP, no server-side session) and follows the same rules as REST: the account must be active, the taxpayer enabled and the monthly quota available.
 
-Issuing an invoice is a four-step flow:
+## The issuing flow
+
+It takes four steps:
 
 ```
-1. estado_contribuyente       -> VAT status and environment (sandbox or production)
-2. previsualizar_comprobante  -> validates, computes and returns a summary + previewId
-3. (the agent shows the summary to a person and asks for explicit confirmation)
-4. emitir_comprobante         -> takes only the previewId and obtains the CAE
+1. estado_contribuyente       -> VAT status and environment
+2. previsualizar_comprobante  -> validates, computes and returns a summary with a previewId
+3. the agent shows the summary to the person and asks them to confirm
+4. emitir_comprobante         -> takes only the previewId and requests the CAE
 ```
 
-(The tool names are in Spanish because they are used by Argentine taxpayers.) Around that there are query tools — `consultar_comprobante`, `listar_comprobantes`, `ultimo_numero`, `consultar_contribuyente` (looks up a tax ID in ARCA's registry) — and read-only "accounting copilot" tools such as `resumen_ventas`, `iva_debito` or `preparar_nota_credito`. To cancel an invoice you issue a credit note: it is previewed and issued like any other document.
+For queries there's `consultar_comprobante`, `listar_comprobantes`, `ultimo_numero` and `consultar_contribuyente`, which looks up a tax ID in ARCA's registry. There are also read-only accounting tools such as `resumen_ventas`, `iva_debito` and `preparar_nota_credito`. To cancel an invoice you issue a credit note, with the same preview-and-confirm flow.
 
-There are also three prompts (`facturar`, `anular` and `cierre_del_mes`) that clients offer to the user as shortcuts; each one dictates the flow with a preview and a confirmation before issuing.
+![The MCP tools table in Comprobado's documentation, in Spanish: estado_contribuyente, consultar_contribuyente, previsualizar_comprobante, emitir_comprobante, consultar_comprobante, listar_comprobantes and ultimo_numero, each with what it does](mcp-herramientas.jpg "Part of the tools table, as it appears in the public MCP documentation (in Spanish).")
 
-## Amounts are computed by the server, never by the model
+The server also exposes three prompts (`facturar`, `anular` and `cierre_del_mes`). They're shortcuts the client offers the user, and all three go through the preview before issuing.
 
-This is the rule I care about most. A language model is not a tax calculator: it can round badly, confuse exempt with non-taxable or add something twice. So the agent never sends totals. It sends data (customer, line items, quantities, prices) and the server resolves the document type, the VAT and the amounts. What `previsualizar_comprobante` returns is what will be issued.
+## The server does the math
 
-The same goes for reports. `resumen_ventas` and `iva_debito` return totals already summed and rounded by Comprobado, and the guide tells the agent to quote them as they are, without recalculating. They are management information, not a tax return.
+A language model can round badly or mix up exempt and non-taxed items. So the agent never sends totals. It sends the customer, line items, quantities and prices, and the server picks the invoice type and computes VAT and amounts. What `previsualizar_comprobante` returns is exactly what gets issued.
 
-## Why a person always confirms
+Reports work the same way. `resumen_ventas` and `iva_debito` return totals already added up and rounded, and the guide tells the agent to quote them as they are. It also says they're management figures, not a tax return.
 
-Step 3 of the flow is a design convention, and it is worth being precise about what the server enforces and what it does not. The server cannot know whether the agent really asked a person. What it does guarantee:
+## Who confirms
 
-- `emitir_comprobante` does not accept an arbitrary request: it only takes the `previewId` of an earlier preview and does not allow changing the data afterwards.
-- That `previewId` expires after 10 minutes and lives in the server's memory: if the API restarts, you preview again.
-- Issuing requires a specific permission on the key (`invoice:write:mcp`). A key without it can only query and preview.
-- MCP keys and API keys are not interchangeable: an API key on `/mcp` gets a 403, and the other way around.
-- Changing a document's collection status (`registrar_cobro`) requires a separate permission and the person's explicit confirmation.
+Step 3 is up to the client. The server has no way of knowing whether the agent actually asked someone. What it does control:
 
-Human confirmation therefore lives on the client and prompt side, and the tool guide is blunt about it: in production, always ask for human confirmation. While testing, the sensible thing is to keep the taxpayer in the sandbox environment ARCA provides.
+- `emitir_comprobante` only accepts the `previewId` of an earlier preview. The data can't be changed afterwards.
+- The `previewId` expires after 10 minutes and lives in memory. If the API restarts, you preview again.
+- Issuing requires the `invoice:write:mcp` permission on the key. Without it, the agent can only query and preview.
+- An API key doesn't work on `/mcp` and vice versa: you get a 403.
+- Marking an invoice as paid (`registrar_cobro`) needs a separate permission and the person's explicit confirmation.
 
-## Never invoicing twice
+![The "Qué protege" (what it protects) section of Comprobado's MCP documentation, in Spanish: it only issues what was previewed, only accepts MCP keys, respects the monthly quota and is idempotent](mcp-que-protege.jpg "The same guarantees, summarized in the MCP documentation for whoever connects it (in Spanish).")
 
-The worst mistake an invoicing system can make is duplicating an invoice. There are two layers of defense.
+The MCP guide recommends always asking for confirmation in production. While you're testing, keep the taxpayer in ARCA's testing environment.
 
-The first is idempotency. Repeating the same `previewId` in `emitir_comprobante` returns the same document instead of issuing another one. In the REST API the equivalent is the `Idempotency-Key` header: repeating the key does not invoice twice, and reusing it with different content returns a 409.
+## The same invoice never goes out twice
 
-The second is subtler, and it was the hardest to design: what to do when ARCA does not answer. If there is a timeout while requesting the CAE, I do not know whether ARCA authorized the document. Retrying blindly could duplicate it; declaring failure could leave an authorized invoice nobody recorded. So the document is marked `incierto` (uncertain), and the rule is: do not retry. `consultar_comprobante` reconciles it against ARCA by looking the document up by its number.
+Sending the same `previewId` to `emitir_comprobante` again returns the invoice that was already issued. The REST API does the same with the `Idempotency-Key` header, and reusing a key with different content returns a 409.
 
-The reconciliation rules are strict on purpose:
+Timeouts were the hardest part. If ARCA doesn't answer while I'm requesting the CAE, I don't know whether it authorized the invoice. If I retry, I might duplicate it. If I call it failed, there might be an authorized invoice nobody recorded. So the invoice is marked `incierto` (uncertain) and isn't retried: `consultar_comprobante` asks ARCA about that number and reconciles it.
 
-- Only ARCA's "does not exist" code counts as proof that nothing was issued.
-- An uncertain document becomes rejected only after a five-minute grace period and only if the last number ARCA authorized is lower than the document's number.
-- The lookup runs in the document's own environment, not whichever one the taxpayer is currently set to.
+The reconciliation rules are strict. Only ARCA's "does not exist" code proves the invoice wasn't issued. An uncertain invoice becomes rejected only after five minutes, and only if ARCA's last authorized number is lower. And the check runs in the environment where it was issued, even if the taxpayer has switched environments since.
 
-The agent does not need to understand any of this. It only needs to know that an uncertain document is not resent, it is queried.
+The agent doesn't need to know any of this. It just needs to know that an uncertain invoice gets checked, not resent.
 
-## ARCA errors in plain language
+## ARCA's errors
 
-ARCA returns errors with codes and messages that do not help much if you are neither an accountant nor a developer. Every tool failure reaches the agent as JSON with two parts. `humano` carries our own code, a title, the detail, how to fix it, who has to act (user, accountant, integrator or support), whether it is retryable and which request field has the problem. `arca` carries ARCA's raw error, untouched, for anyone who needs it.
+ARCA's messages are hard to follow unless you're an accountant. When a tool fails, the agent gets a JSON with two parts. `humano` has Comprobado's own code, a title, what happened, how to fix it, who has to act (the user, the accountant, the integrator or support), whether it can be retried and which field is wrong. `arca` has the original error, untouched.
 
-The idea is that the agent explains `humano` to the user instead of improvising. For export invoices (WSFEX) the 93 codes in the official manual are translated. And there is a tool, `explicar_error`, that explains a code; if the code is not documented it says so rather than making up an explanation.
+The agent explains what `humano` says. For export invoices (WSFEX) I translated all 93 codes from the official manual. And `explicar_error` explains a single code; if it isn't documented, it says so.
 
-## Hand-written SOAP clients for ARCA
+## The SOAP clients
 
-ARCA exposes its services over SOAP. For Comprobado I wrote the client myself in .NET instead of generating one: WSAA for authenticating with the taxpayer's certificate (one ticket per service), WSFEv1 for regular invoices and WSFEX for export invoices, with a component that picks the service according to the document type.
+ARCA's services are SOAP. Instead of generating the client with tooling, I wrote it in .NET: WSAA to authenticate with the taxpayer's certificate (one ticket per service), WSFEv1 for regular invoices and WSFEX for exports. The invoice type decides which one is used.
 
-The project's initial plan was to use `HttpClient` and XML templates rather than WCF, to control the exact XML, log the raw exchange and avoid fighting WCF on Linux. Two things I learned along the way: field order in SOAP is dictated by the official WSDL, not by memory (so the WSDLs are versioned in the repo), and a login rejected by WSAA takes about ten seconds, so the system remembers the failure for a minute instead of hammering ARCA.
+From the start I chose `HttpClient` and XML templates over WCF. That way I control the exact XML, I can store the raw exchange and I don't have to fight WCF on Linux. Along the way I learned that the field order is whatever the official WSDL says (that's why the WSDLs are versioned in the repo), and that a rejected WSAA login takes about ten seconds, so the system remembers the failure for a minute instead of retrying.
 
-The full SOAP exchange is logged, encrypted, and can be viewed in the web console from the call identifier included in the error — so the agent, or you, can debug without guessing.
+Every SOAP exchange is stored, encrypted. In the web console you can look it up by the call ID that comes in the error and see what was sent and what ARCA answered.
 
-## What I took away
+## Wrapping up
 
-If I had to sum the design up in one sentence: the agent proposes, the server computes and validates, and a person decides. Everything else is detail meant to keep each of those three from doing more than it should.
+In this design the agent proposes, the server computes and validates, and issuing is in a person's hands. Most of what I described is there so none of those three parts can overstep.
 
-If you want to see how the product is put together, the [Comprobado case study](/en/projects/comprobado) covers what it does and its stack, and the service lives at [comprobado.com.ar](https://comprobado.com.ar/).
+The [Comprobado case study](/en/projects/comprobado) covers what the product does and how it's built. The service is at [comprobado.com.ar](https://comprobado.com.ar/).

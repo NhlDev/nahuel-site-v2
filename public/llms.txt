@@ -27,9 +27,9 @@ El sitio está disponible en español e inglés. El contenido es el mismo en amb
 
 - [Blog (español)](https://nahuel.app/es/blog): notas técnicas sobre IA aplicada, MCP, RAG y facturación electrónica ([feed RSS](https://nahuel.app/es/blog/feed.xml))
 - [Blog (English)](https://nahuel.app/en/blog): technical notes on applied AI, MCP, RAG and electronic invoicing ([RSS feed](https://nahuel.app/en/blog/feed.xml))
-- [Chatbot con RAG para WhatsApp: lo que aprendí construyendo Chatbot Up](https://nahuel.app/es/blog/chatbot-con-rag-para-whatsapp) (español, 2026-12-11): RAG con pgvector, decir 'no sé', confirmar acciones, derivar a una persona y aislar cuentas: decisiones reales al construir un chatbot para WhatsApp.
+- [Chatbot con RAG para WhatsApp: lo que aprendí construyendo Chatbot Up](https://nahuel.app/es/blog/chatbot-con-rag-para-whatsapp) (español, 2026-12-11): RAG con pgvector, cuándo decir 'no sé', confirmar acciones, derivar a una persona y aislar cuentas: decisiones reales al construir un chatbot para WhatsApp.
 - [Facturar en ARCA desde un agente de IA: cómo lo resolví con MCP](https://nahuel.app/es/blog/facturar-en-arca-desde-un-agente-de-ia) (español, 2026-12-11): Cómo el servidor MCP de Comprobado deja que un agente de IA emita y consulte facturas de ARCA sin facturar dos veces ni inventar importes.
-- [A RAG chatbot for WhatsApp: what building Chatbot Up taught me](https://nahuel.app/en/blog/chatbot-con-rag-para-whatsapp) (English, 2026-12-11): RAG with pgvector, saying 'I don't know', confirming actions, human handoff and per-account isolation: real decisions from building a WhatsApp chatbot.
+- [A RAG chatbot for WhatsApp: what building Chatbot Up taught me](https://nahuel.app/en/blog/chatbot-con-rag-para-whatsapp) (English, 2026-12-11): RAG with pgvector, when to say 'I don't know', confirming actions, human handoff and per-account isolation: real decisions from building a WhatsApp chatbot.
 - [Issuing ARCA invoices from an AI agent: how I built it with MCP](https://nahuel.app/en/blog/facturar-en-arca-desde-un-agente-de-ia) (English, 2026-12-11): How Comprobado's MCP server lets an AI agent issue and query ARCA e-invoices without double-invoicing or making up amounts.
 <!-- blog:end -->
 

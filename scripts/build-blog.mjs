@@ -108,7 +108,32 @@ const escapeHtml = (s) =>
  * - imágenes con loading="lazy"; las rutas relativas apuntan a public/blog/<slug>/
  * - código en <pre><code class="language-x">
  */
-export function markdownToHtml(markdown, { slug, lang, label = slug }) {
+/** Ancho y alto de un PNG o JPEG (para width/height en el <img> y que la página no salte al cargar). */
+export function imageSize(file) {
+  let buf;
+  try {
+    buf = fs.readFileSync(file);
+  } catch {
+    return null;
+  }
+  if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) return null;
+      const marker = buf[i + 1];
+      const len = buf.readUInt16BE(i + 2);
+      // SOF0..SOF15, salvo DHT (C4), JPG (C8) y DAC (CC)
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+export function markdownToHtml(markdown, { slug, lang, label = slug, assetsDir }) {
   const used = new Map();
   const renderer = new Renderer();
   renderer.heading = function ({ tokens, depth, text }) {
@@ -126,11 +151,27 @@ export function markdownToHtml(markdown, { slug, lang, label = slug }) {
     const t = title ? ` title="${escapeHtml(title)}"` : '';
     return `<a href="${escapeHtml(href)}"${t}${external ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>`;
   };
-  renderer.image = ({ href, title, text }) => {
+  const img = ({ href, text }) => {
     let src = href;
-    if (!/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) src = `/${URL_PREFIX[lang]}/blog/${slug}/${href.replace(/^\.\//, '')}`;
-    const t = title ? ` title="${escapeHtml(title)}"` : '';
-    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async">`;
+    let size = null;
+    if (!/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) {
+      const file = href.replace(/^\.\//, '');
+      src = `/${URL_PREFIX[lang]}/blog/${slug}/${file}`;
+      if (assetsDir) size = imageSize(path.join(assetsDir, slug, file));
+    }
+    const wh = size ? ` width="${size.width}" height="${size.height}"` : '';
+    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}"${wh} loading="lazy" decoding="async">`;
+  };
+  renderer.image = (token) => img(token);
+  // Una imagen sola en su párrafo es una figura; el título del Markdown (![alt](src "epígrafe")) es el epígrafe
+  renderer.paragraph = function ({ tokens }) {
+    const content = tokens.filter((t) => !(t.type === 'text' && !t.text.trim()));
+    if (content.length === 1 && content[0].type === 'image') {
+      const { title } = content[0];
+      const caption = title ? `<figcaption>${escapeHtml(title)}</figcaption>` : '';
+      return `<figure>${img(content[0])}${caption}</figure>\n`;
+    }
+    return `<p>${this.parser.parseInline(tokens)}</p>\n`;
   };
   renderer.code = ({ text, lang: info }) => {
     const language = (info ?? '').trim().split(/\s+/)[0].replace(/[^a-z0-9_+#.-]/gi, '');
@@ -165,7 +206,7 @@ export function loadPosts(root, { drafts = false } = {}) {
       const meta = validateFrontmatter(data, slug, label, publicBlogDir);
       if (meta.draft && !drafts) continue;
       if (!body.trim()) throw new BlogError(`${label}: el cuerpo está vacío.`);
-      const html = markdownToHtml(body, { slug, lang, label });
+      const html = markdownToHtml(body, { slug, lang, label, assetsDir: publicBlogDir });
       const { draft, ...rest } = meta;
       posts.push({ slug, lang, meta: { slug, ...rest, readingMinutes: readingMinutes(html) }, html, draft });
     }
