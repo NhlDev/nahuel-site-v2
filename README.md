@@ -14,7 +14,8 @@ o a mano con `curl -X POST https://nahuel.app/api/mcp/public -H 'Content-Type: a
 
 - **Inicio** con cuatro secciones: Inicio, Sobre mí, Experiencia (diagrama de Gantt y timeline) y
   Contacto.
-- **Una página de caso por producto propio** (Chatbot Up, Comprobado, Control Up): qué hace, cómo
+- **Índice de proyectos** (`/es/proyectos` y `/en/projects`) con los tres productos propios, enlazado desde el
+  header, y **una página de caso por producto propio** (Chatbot Up, Comprobado, Control Up): qué hace, cómo
   está hecho y stack, en `/es/proyectos/<slug>` y `/en/projects/<slug>`. El contenido está en
   `src/app/constant/projects.ts`.
 - **Bilingüe** (locales `es-AR` / `en-US`, URLs `/es/` y `/en/` por el `subPath` de `angular.json`), con un build por idioma.
@@ -56,7 +57,11 @@ Navegador ──► Firebase Hosting (nahuel.app) ──► Cloud Run (nahu-site
 
 - **Un solo contenedor** sirve los archivos estáticos, el HTML renderizado en el servidor y la API.
 - **Prefijo por idioma**: `/` redirige (302) a `/es/` o `/en/` según `Accept-Language`. Los prefijos
-  anteriores `/es-AR/` y `/en-US/` redirigen (301) a los nuevos. Las rutas inexistentes responden `404`.
+  anteriores `/es-AR/` y `/en-US/` redirigen (301) a los nuevos. Las rutas inexistentes se renderizan en el servidor con una página 404 localizada (`noindex`) y status `404`.
+- **Caché del HTML**: las páginas de `/es` y `/en` salen con `Cache-Control: public, max-age=0, s-maxage=600,
+  stale-while-revalidate=86400` para que el CDN de Firebase Hosting las guarde delante de Cloud Run. La redirección
+  de `/` (que depende de `Accept-Language`) sale con `private, no-store` y `Vary: Accept-Language`, así el CDN
+  nunca reusa un idioma para todos. Helmet usa `Referrer-Policy: strict-origin-when-cross-origin`.
 - **`www.nahuel.app`** redirige (301) a `nahuel.app` (falta el registro DNS de `www`).
 - **Archivos de raíz** (`robots.txt`, `sitemap.xml`, `llms.txt`, íconos y `og-image.png`) se
   sirven desde `/` aunque el build los genere dentro de cada carpeta de idioma.
@@ -65,7 +70,7 @@ Navegador ──► Firebase Hosting (nahuel.app) ──► Cloud Run (nahu-site
 
 - **SEO y buscadores de IA.** El HTML que recibe un crawler ya trae todo el contenido, con canonical,
   `hreflang` (`es`, `en` y `x-default` apuntando a `/`, que redirige por idioma), Open Graph y JSON-LD
-  (`Person`, `WebSite` y, en cada caso, `SoftwareApplication` y `BreadcrumbList`), generados por
+  (`Person`, `WebSite` y, según la página, `CollectionPage` + `ItemList` (índice de proyectos), `SoftwareApplication` y `BreadcrumbList`), generados por
   página en `src/app/services/seo.ts`. Para lograrlo:
   - Las secciones diferidas con `@defer` usan hidratación incremental; así se renderizan en el
     servidor y siguen cargándose de forma perezosa en el cliente.
@@ -138,6 +143,37 @@ warning por cada traducción faltante.
 | `MCP_API_TOKEN` | Bearer token del servidor MCP (`POST /api/mcp`); sin él el endpoint responde 503 |
 
 La clave pública de reCAPTCHA vive en `src/app/constant/index.ts`. Ningún secreto está en el repositorio.
+
+## Cómo publicar una entrada del blog
+
+El blog es Markdown: una entrada se publica escribiendo un archivo y desplegando, sin tocar código.
+
+1. Crear la carpeta `content/blog/<slug>/` (el slug va en kebab-case y es el mismo en los dos idiomas) con
+   `es.md` y/o `en.md`. Una entrada puede existir en un solo idioma.
+2. Empezar cada archivo con el frontmatter:
+
+   ```yaml
+   ---
+   title: "Título de la entrada"
+   description: "Resumen de hasta 160 caracteres (es la meta description)"
+   date: 2026-12-11          # YYYY-MM-DD
+   updated: 2026-12-20       # opcional
+   tags: [comprobado, mcp]   # `comprobado`, `chatbot-up` o `control-up` enlazan al caso del producto
+   cover: cover.png          # opcional: archivo 1200×630 en public/blog/<slug>/
+   draft: true               # opcional (por defecto false): los borradores no se publican
+   ---
+   ```
+
+3. Escribir el cuerpo en Markdown con `##` y `###` para las secciones (el `h1` sale del título). Las imágenes van en
+   `public/blog/<slug>/` y se referencian por nombre: `![texto alternativo](diagrama.png)`.
+4. Previsualizar, incluidos los borradores: `BLOG_DRAFTS=1 npm start`.
+5. Cuando esté listo, sacar `draft: true`, correr `npm run build:localize:prod` para verificar y desplegar como siempre
+   (push). El build valida el frontmatter y corta con un mensaje claro si falta algo.
+
+`npm run build:blog` (lo corren solo `start`, `build*`, `test*` y el Dockerfile) genera el HTML y el índice en
+`src/app/blog/generated/` y los feeds en `public/blog/feed-*.xml` (ambos ignorados por git), y reescribe `public/sitemap.xml` y la
+sección `## Blog` de `public/llms.txt`; esos dos sí se commitean. Sin `BLOG_DRAFTS=1` los borradores no entran a ninguno.
+Los tests del script: `npm run test:blog`.
 
 ## Despliegue
 

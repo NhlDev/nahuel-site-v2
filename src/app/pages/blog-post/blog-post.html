@@ -1,0 +1,64 @@
+<article class="post" aria-labelledby="post-title">
+  <header class="post-head">
+    <nav class="breadcrumb" [attr.aria-label]="labels.breadcrumbBlog">
+      <ol>
+        <li><a routerLink="/">{{ labels.breadcrumbHome }}</a></li>
+        <li><a [routerLink]="['/', 'blog']">{{ labels.breadcrumbBlog }}</a></li>
+        <li aria-current="page">{{ post.title }}</li>
+      </ol>
+    </nav>
+
+    <h1 id="post-title" class="post-title">{{ post.title }}</h1>
+    <p class="post-meta">
+      <time [attr.datetime]="post.date">{{ dateLabel }}</time>
+      @if (updatedLabel) {
+      <span aria-hidden="true">·</span>
+      <span>{{ labels.updated }} <time [attr.datetime]="post.updated">{{ updatedLabel }}</time></span>
+      }
+      <span aria-hidden="true">·</span>
+      <span>{{ readingTime }}</span>
+    </p>
+    @if (post.tags.length) {
+    <ul class="post-tags" [attr.aria-label]="labels.tags">
+      @for (tag of post.tags; track tag) {
+      <li>{{ tag }}</li>
+      }
+    </ul>
+    }
+  </header>
+
+  @if (cover) {
+  <figure class="cover">
+    <img [src]="cover" [alt]="post.title" width="1200" height="630" fetchpriority="high" />
+  </figure>
+  }
+
+  <div class="prose" [innerHTML]="body"></div>
+
+  @if (related.length) {
+  <section class="block" aria-labelledby="related-title">
+    <h2 id="related-title">{{ labels.related }}</h2>
+    <ul class="related">
+      @for (r of related; track r.slug) {
+      <li>
+        <a class="related-card" [routerLink]="['/', r.segment, r.slug]">
+          <span>{{ labels.relatedText(r.name) }}</span>
+          <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+        </a>
+      </li>
+      }
+    </ul>
+  </section>
+  }
+
+  <section class="block contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{{ labels.contactTitle }}</h2>
+    <p>{{ labels.contactText }}</p>
+    <a mat-flat-button routerLink="/" fragment="contact-me">{{ labels.contactCta }}</a>
+  </section>
+
+  <a class="back" [routerLink]="['/', 'blog']">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    {{ labels.back }}
+  </a>
+</article>

@@ -414,3 +414,47 @@ export const projectDetails: Record<Lang, Record<ProjectSlug, ProjectDetail>> = 
     },
   },
 };
+
+/** Textos del índice de proyectos (/es/proyectos, /en/projects). */
+export const PROJECTS_PAGE: Record<Lang, {
+  seoTitle: string;
+  seoDescription: string;
+  title: string;
+  intro: string;
+  eyebrow: string;
+  listLabel: string;
+  viewCase: string;
+  stack: string;
+  contactTitle: string;
+  contactText: string;
+  contactCta: string;
+}> = {
+  'es-AR': {
+    seoTitle: 'Proyectos: Chatbot Up, Control Up y Comprobado | Nahuel Alderete',
+    seoDescription:
+      'Los tres productos SaaS propios de Nahuel Alderete: Chatbot Up, Control Up y Comprobado. Qué hace cada uno y cómo está construido.',
+    title: 'Proyectos',
+    intro: 'Productos propios: qué hacen y cómo están construidos.',
+    eyebrow: 'Productos propios',
+    listLabel: 'Productos propios',
+    viewCase: 'Ver el caso',
+    stack: 'Stack',
+    contactTitle: '¿Querés algo así para tu negocio?',
+    contactText: 'Armo asistentes con IA, integraciones con LLMs y automatizaciones a medida.',
+    contactCta: 'Hablemos',
+  },
+  'en-US': {
+    seoTitle: 'Projects: Chatbot Up, Control Up and Comprobado | Nahuel Alderete',
+    seoDescription:
+      'Nahuel Alderete’s three own SaaS products: Chatbot Up, Control Up and Comprobado. What each one does and how it is built.',
+    title: 'Projects',
+    intro: 'Own products: what they do and how they are built.',
+    eyebrow: 'Own products',
+    listLabel: 'Own products',
+    viewCase: 'View the case',
+    stack: 'Stack',
+    contactTitle: 'Want something like this for your business?',
+    contactText: 'I build AI assistants, LLM integrations and custom automations.',
+    contactCta: 'Let’s talk',
+  },
+};

@@ -7,6 +7,8 @@
         [attr.aria-current]="activeSection() === 'about-me' ? 'location' : null" i18n="@@navAbout">Sobre mí</a>
       <a href="#resume" (click)="scrollTo('resume', $event)" [class.active-link]="activeSection() === 'resume'"
         [attr.aria-current]="activeSection() === 'resume' ? 'location' : null" i18n="@@navResume">Experiencia</a>
+      <a [routerLink]="['/', projectsSegment]" routerLinkActive="active-link" ariaCurrentWhenActive="page" i18n="@@navProjects">Proyectos</a>
+      <a [routerLink]="['/', blogSegment]" routerLinkActive="active-link" ariaCurrentWhenActive="page" i18n="@@navBlog">Blog</a>
       <a href="#contact-me" (click)="scrollTo('contact-me', $event)" [class.active-link]="activeSection() === 'contact-me'"
         [attr.aria-current]="activeSection() === 'contact-me' ? 'location' : null" i18n="@@navContact">Contacto</a>
 
@@ -42,6 +44,10 @@
       i18n="@@navAbout">Sobre mí</a>
     <a href="#resume" (click)="scrollTo('resume', $event); closeMobileMenu()" [class.active-link]="activeSection() === 'resume'"
       i18n="@@navResume">Experiencia</a>
+    <a [routerLink]="['/', projectsSegment]" routerLinkActive="active-link" ariaCurrentWhenActive="page" (click)="closeMobileMenu()"
+      i18n="@@navProjects">Proyectos</a>
+    <a [routerLink]="['/', blogSegment]" routerLinkActive="active-link" ariaCurrentWhenActive="page" (click)="closeMobileMenu()"
+      i18n="@@navBlog">Blog</a>
     <a href="#contact-me" (click)="scrollTo('contact-me', $event); closeMobileMenu()" [class.active-link]="activeSection() === 'contact-me'"
       i18n="@@navContact">Contacto</a>
 

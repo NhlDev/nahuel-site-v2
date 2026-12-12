@@ -1,6 +1,6 @@
 # Nahuel Alderete
 
-> AI Engineer y desarrollador Full-Stack con más de 10 años de experiencia, basado en Buenos Aires, Argentina. Construye asistentes con IA (RAG, tool calling, integración con LLMs como Gemini y Claude, servidores MCP), automatizaciones con n8n y desarrolla con Spec-Driven Development (OpenSpec), sobre una base de desarrollo web y mobile con .NET, Angular y Node.js.
+> AI Engineer y desarrollador Full-Stack con más de 12 años de experiencia, basado en Buenos Aires, Argentina. Construye asistentes con IA (RAG, tool calling, integración con LLMs como Gemini y Claude, servidores MCP), automatizaciones con n8n y desarrolla con Spec-Driven Development (OpenSpec), sobre una base de desarrollo web y mobile con .NET, Angular y Node.js.
 
 El sitio está disponible en español e inglés. El contenido es el mismo en ambos idiomas.
 
@@ -11,6 +11,7 @@ El sitio está disponible en español e inglés. El contenido es el mismo en amb
 - [Sobre mí](https://nahuel.app/es/#about-me): enfoque en IA aplicada, stack y productos propios
 - [Experiencia](https://nahuel.app/es/#resume): trayectoria profesional 2014–actualidad
 - [Contacto](https://nahuel.app/es/#contact-me): formulario y canales directos
+- [Proyectos](https://nahuel.app/es/proyectos): los tres productos propios y sus casos ([English](https://nahuel.app/en/projects))
 - [Caso Chatbot Up](https://nahuel.app/es/proyectos/chatbot-up): qué hace y cómo está construido ([English](https://nahuel.app/en/projects/chatbot-up))
 - [Caso Comprobado (antes ArcaSuite)](https://nahuel.app/es/proyectos/comprobado): qué hace y cómo está construido ([English](https://nahuel.app/en/projects/comprobado))
 - [Caso Control Up](https://nahuel.app/es/proyectos/control-up): qué hace y cómo está construido ([English](https://nahuel.app/en/projects/control-up))
@@ -20,6 +21,17 @@ El sitio está disponible en español e inglés. El contenido es el mismo en amb
 - [Chatbot Up](https://chatbotup.com.ar/): asistentes con IA (RAG) entrenados con el contenido de cada negocio, para WhatsApp, Telegram, Instagram y la web. Contacto: info@chatbotup.com.ar · WhatsApp +54 11 8127-3920 · Instagram https://www.instagram.com/chatbotup.ar/
 - [Control Up](https://controlup.com.ar/): gestión comercial para pymes (ventas, stock, clientes y reportes). Contacto: info@controlup.com.ar · WhatsApp +54 11 2551-2106 · Instagram https://www.instagram.com/controlup.ar/
 - [Comprobado](https://comprobado.com.ar/) (antes ArcaSuite): facturación electrónica de ARCA (ex AFIP) desde una consola web, una API REST o un asistente de IA (MCP). Contacto: admin@comprobado.com.ar · WhatsApp +54 9 11 8126-9157 · Instagram https://www.instagram.com/comprobado.ar/
+
+<!-- blog:start (generado por scripts/build-blog.mjs, no editar a mano) -->
+## Blog
+
+- [Blog (español)](https://nahuel.app/es/blog): notas técnicas sobre IA aplicada, MCP, RAG y facturación electrónica ([feed RSS](https://nahuel.app/es/blog/feed.xml))
+- [Blog (English)](https://nahuel.app/en/blog): technical notes on applied AI, MCP, RAG and electronic invoicing ([RSS feed](https://nahuel.app/en/blog/feed.xml))
+- [Chatbot con RAG para WhatsApp: lo que aprendí construyendo Chatbot Up](https://nahuel.app/es/blog/chatbot-con-rag-para-whatsapp) (español, 2026-12-11): RAG con pgvector, decir 'no sé', confirmar acciones, derivar a una persona y aislar cuentas: decisiones reales al construir un chatbot para WhatsApp.
+- [Facturar en ARCA desde un agente de IA: cómo lo resolví con MCP](https://nahuel.app/es/blog/facturar-en-arca-desde-un-agente-de-ia) (español, 2026-12-11): Cómo el servidor MCP de Comprobado deja que un agente de IA emita y consulte facturas de ARCA sin facturar dos veces ni inventar importes.
+- [A RAG chatbot for WhatsApp: what building Chatbot Up taught me](https://nahuel.app/en/blog/chatbot-con-rag-para-whatsapp) (English, 2026-12-11): RAG with pgvector, saying 'I don't know', confirming actions, human handoff and per-account isolation: real decisions from building a WhatsApp chatbot.
+- [Issuing ARCA invoices from an AI agent: how I built it with MCP](https://nahuel.app/en/blog/facturar-en-arca-desde-un-agente-de-ia) (English, 2026-12-11): How Comprobado's MCP server lets an AI agent issue and query ARCA e-invoices without double-invoicing or making up amounts.
+<!-- blog:end -->
 
 ## MCP para agentes
 

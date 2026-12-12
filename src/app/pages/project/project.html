@@ -3,7 +3,7 @@
     <nav class="breadcrumb" [attr.aria-label]="labels.breadcrumbProjects">
       <ol>
         <li><a routerLink="/">{{ labels.breadcrumbHome }}</a></li>
-        <li><a routerLink="/" fragment="about-me">{{ labels.breadcrumbProjects }}</a></li>
+        <li><a [routerLink]="['/', segment]">{{ labels.breadcrumbProjects }}</a></li>
         <li aria-current="page">{{ project.name }}</li>
       </ol>
     </nav>

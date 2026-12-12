@@ -9,11 +9,40 @@
           <context context-type="linenumber">1,3</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="routeProjects" datatype="html">
+        <source>proyectos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="blogLocale" datatype="html">
+        <source>es-AR</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/blog/blog.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navBlog" datatype="html">
+        <source>Blog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="footerProductsLabel" datatype="html">
         <source>Productos propios</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/footer/footer.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2867163438113566372" datatype="html">
@@ -31,7 +60,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navResume" datatype="html">
@@ -42,46 +71,57 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navProjects" datatype="html">
+        <source>Proyectos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navContact" datatype="html">
         <source>Contacto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">11,13</context>
+          <context context-type="linenumber">13,15</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">46,48</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="508544013936189997" datatype="html">
         <source>Abrir menú de navegación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="968274150378923131" datatype="html">
         <source>Menú móvil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2585341053787881648" datatype="html">
         <source>Cerrar menú</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navHome" datatype="html">
         <source>Inicio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.html</context>
-          <context context-type="linenumber">40,41</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutTitle" datatype="html">
@@ -92,7 +132,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aboutP1" datatype="html">
-        <source>Desarrollador Full‑Stack con más de 10 años creando productos web y mobile, hoy enfocado en IA aplicada y automatización.</source>
+        <source>Desarrollador Full‑Stack con más de 12 años creando productos web y mobile, hoy enfocado en IA aplicada y automatización.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">10,11</context>
@@ -134,14 +174,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aiClaudeTitle" datatype="html">
-        <source>Desarrollo con Claude</source>
+        <source>Desarrollo con Claude Code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">23,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aiClaudeText" datatype="html">
-        <source>Trabajo con Claude y Claude Code como asistente de desarrollo, con reglas y contexto por repositorio (CLAUDE.md) y planes de trabajo por tarea.</source>
+        <source>Uso Claude Code a diario en mi trabajo: skills y subagentes propios, servidores MCP conectados al repositorio y al gestor de tareas, y un flujo de planificar, construir y archivar con revisión humana.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">24,26</context>
@@ -189,25 +229,18 @@
           <context context-type="linenumber">50,51</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="opensNewTab" datatype="html">
-        <source>(se abre en una pestaña nueva)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
-          <context context-type="linenumber">61,62</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="5823953683510939066" datatype="html">
         <source>Información rápida</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">68,69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6576929432304610646" datatype="html">
         <source> Hablemos de tu proyecto </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
-          <context context-type="linenumber">80,81</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.html</context>
@@ -362,7 +395,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="heroRole" datatype="html">
-        <source>Construyo asistentes con IA, integraciones con LLMs y automatizaciones para negocios, sobre una base de más de 10 años desarrollando productos web y mobile.</source>
+        <source>Construyo asistentes con IA, integraciones con LLMs y automatizaciones para negocios, sobre una base de más de 12 años desarrollando productos web y mobile.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.html</context>
           <context context-type="linenumber">13,15</context>
@@ -396,13 +429,6 @@
           <context context-type="linenumber">33,34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6427202078156702006" datatype="html">
-        <source>10+</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/home.html</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7595389587872350018" datatype="html">
         <source>Desarrollo Full-Stack</source>
         <context-group purpose="location">
@@ -415,13 +441,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.html</context>
           <context context-type="linenumber">38,39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2427525893352070554" datatype="html">
-        <source>15+</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/home.html</context>
-          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2748446304761525317" datatype="html">
@@ -438,8 +457,8 @@
           <context context-type="linenumber">43,44</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7482270925561627437" datatype="html">
-        <source>Mi Experiencia Profesional</source>
+      <trans-unit id="1079080331279877542" datatype="html">
+        <source>Experiencia profesional</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/resume/resume.html</context>
           <context context-type="linenumber">3,4</context>
@@ -492,13 +511,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/resume/resume.html</context>
           <context context-type="linenumber">135,136</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="routeProjects" datatype="html">
-        <source>proyectos</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
     </body>

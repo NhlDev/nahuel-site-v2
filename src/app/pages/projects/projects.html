@@ -1,0 +1,42 @@
+<section class="projects" aria-labelledby="projects-title">
+  <header class="projects-head">
+    <nav class="breadcrumb" [attr.aria-label]="labels.breadcrumbProjects">
+      <ol>
+        <li><a routerLink="/">{{ labels.breadcrumbHome }}</a></li>
+        <li aria-current="page">{{ labels.breadcrumbProjects }}</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    <h1 id="projects-title" class="projects-title">{{ page.title }}</h1>
+    <p class="lead">{{ page.intro }}</p>
+  </header>
+
+  <ul class="cards" [attr.aria-label]="page.listLabel">
+    @for (item of items; track item.slug) {
+    <li>
+      <a class="card" [routerLink]="['/', segment, item.slug]">
+        <img class="card__icon" [src]="item.icon" alt="" width="48" height="48" />
+        <span class="card__body">
+          <span class="card__name">{{ item.name }}</span>
+          <span class="card__tagline">{{ item.tagline }}</span>
+          <span class="card__stack">
+            @for (tech of item.stack; track tech) {
+            <span class="card__tag">{{ tech }}</span>
+            }
+          </span>
+        </span>
+        <span class="card__cta">
+          {{ page.viewCase }}
+          <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+        </span>
+      </a>
+    </li>
+    }
+  </ul>
+
+  <section class="contact" aria-labelledby="projects-contact-title">
+    <h2 id="projects-contact-title">{{ page.contactTitle }}</h2>
+    <p>{{ page.contactText }}</p>
+    <a mat-flat-button routerLink="/" fragment="contact-me">{{ page.contactCta }}</a>
+  </section>
+</section>

@@ -38,7 +38,7 @@ describe('Resume', () => {
     const title = el.querySelector('.resume-header h2');
     const subtitle = el.querySelector('.resume-header .subtitle');
 
-    expect(title?.textContent?.trim()).toBe('Mi Experiencia Profesional');
+    expect(title?.textContent?.trim()).toBe('Experiencia profesional');
     expect(subtitle?.textContent?.trim()).toBe('Mi trayectoria profesional y logros');
   });
 

@@ -1,0 +1,51 @@
+<section class="blog" aria-labelledby="blog-title">
+  <header class="blog-head">
+    <nav class="breadcrumb" [attr.aria-label]="labels.breadcrumbBlog">
+      <ol>
+        <li><a routerLink="/">{{ labels.breadcrumbHome }}</a></li>
+        <li aria-current="page">{{ labels.breadcrumbBlog }}</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">{{ labels.eyebrow }}</p>
+    <h1 id="blog-title" class="blog-title">{{ labels.title }}</h1>
+    <p class="lead">{{ labels.intro }}</p>
+    <a class="feed" [href]="feedHref">
+      <mat-icon aria-hidden="true">rss_feed</mat-icon>
+      {{ labels.feed }}
+    </a>
+  </header>
+
+  @if (items.length) {
+  <ul class="posts" [attr.aria-label]="labels.listLabel">
+    @for (item of items; track item.meta.slug) {
+    <li class="post">
+      <p class="post__meta">
+        <time [attr.datetime]="item.meta.date">{{ item.dateLabel }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ item.readingTime }}</span>
+        @if (item.marker) {
+        <span class="post__marker">{{ item.marker }}</span>
+        }
+      </p>
+      <h2 class="post__title">
+        @if (item.foreign) {
+        <a [href]="item.href" [attr.hreflang]="item.lang === 'es-AR' ? 'es' : 'en'">{{ item.meta.title }}</a>
+        } @else {
+        <a [routerLink]="['/', 'blog', item.meta.slug]">{{ item.meta.title }}</a>
+        }
+      </h2>
+      <p class="post__description">{{ item.meta.description }}</p>
+      @if (item.meta.tags.length) {
+      <ul class="post__tags" [attr.aria-label]="labels.tags">
+        @for (tag of item.meta.tags; track tag) {
+        <li>{{ tag }}</li>
+        }
+      </ul>
+      }
+    </li>
+    }
+  </ul>
+  } @else {
+  <p class="empty">{{ labels.empty }}</p>
+  }
+</section>

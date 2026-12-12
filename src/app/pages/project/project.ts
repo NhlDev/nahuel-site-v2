@@ -80,6 +80,7 @@ export class ProjectPage {
                   '@type': 'Organization',
                   name: p.name,
                   url: p.url,
+                  founder: { '@id': `${SITE_URL}/#person` },
                   ...(this.contact.instagram ? { sameAs: [this.contact.instagram] } : {}),
                   contactPoint: {
                     '@type': 'ContactPoint',
@@ -117,7 +118,7 @@ export class ProjectPage {
               '@type': 'ListItem',
               position: 2,
               name: this.labels.breadcrumbProjects,
-              item: this.seo.url(this.lang, '#about-me'),
+              item: this.seo.url(this.lang, this.segment),
             },
             { '@type': 'ListItem', position: 3, name: p.name, item: pageUrl },
           ],

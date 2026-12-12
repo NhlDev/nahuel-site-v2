@@ -50,6 +50,18 @@
           <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="navProjects" datatype="html">
+        <source>Proyectos</source>
+        <target>Projects</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">47,48</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="navContact" datatype="html">
         <source>Contacto</source>
         <target>Contact</target>
@@ -103,8 +115,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aboutP1" datatype="html">
-        <source>Desarrollador Full‑Stack con más de 10 años creando productos web y mobile, hoy enfocado en IA aplicada y automatización.</source>
-        <target>Full‑Stack Developer with 10+ years building web and mobile products, now focused on applied AI and automation.</target>
+        <source>Desarrollador Full‑Stack con más de 12 años creando productos web y mobile, hoy enfocado en IA aplicada y automatización.</source>
+        <target>Full‑Stack Developer with 12+ years building web and mobile products, now focused on applied AI and automation.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">10,11</context>
@@ -151,16 +163,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aiClaudeTitle" datatype="html">
-        <source>Desarrollo con Claude</source>
-        <target>Development with Claude</target>
+        <source>Desarrollo con Claude Code</source>
+        <target>Development with Claude Code</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">23,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aiClaudeText" datatype="html">
-        <source>Trabajo con Claude y Claude Code como asistente de desarrollo, con reglas y contexto por repositorio (CLAUDE.md) y planes de trabajo por tarea.</source>
-        <target>I work with Claude and Claude Code as a development assistant, with per-repository rules and context (CLAUDE.md) and per-task work plans.</target>
+        <source>Uso Claude Code a diario en mi trabajo: skills y subagentes propios, servidores MCP conectados al repositorio y al gestor de tareas, y un flujo de planificar, construir y archivar con revisión humana.</source>
+        <target>I use Claude Code daily in my work: custom skills and subagents, MCP servers connected to the repository and the issue tracker, and a plan–build–archive workflow with human review.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">24,26</context>
@@ -411,8 +423,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="heroRole" datatype="html">
-        <source>Construyo asistentes con IA, integraciones con LLMs y automatizaciones para negocios, sobre una base de más de 10 años desarrollando productos web y mobile.</source>
-        <target>I build AI assistants, LLM integrations and automations for businesses, on top of 10+ years building web and mobile products.</target>
+        <source>Construyo asistentes con IA, integraciones con LLMs y automatizaciones para negocios, sobre una base de más de 12 años desarrollando productos web y mobile.</source>
+        <target>I build AI assistants, LLM integrations and automations for businesses, on top of 12+ years building web and mobile products.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.html</context>
           <context context-type="linenumber">13,15</context>
@@ -450,14 +462,6 @@
           <context context-type="linenumber">33,34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6427202078156702006" datatype="html">
-        <source>10+</source>
-        <target>10+</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/home.html</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7595389587872350018" datatype="html">
         <source>Desarrollo Full-Stack</source>
         <target>Full-Stack Development</target>
@@ -472,14 +476,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.html</context>
           <context context-type="linenumber">38,39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2427525893352070554" datatype="html">
-        <source>15+</source>
-        <target>15+</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/home.html</context>
-          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2748446304761525317" datatype="html">
@@ -498,9 +494,9 @@
           <context context-type="linenumber">43,44</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7482270925561627437" datatype="html">
-        <source>Mi Experiencia Profesional</source>
-        <target>Professional Experience</target>
+      <trans-unit id="1079080331279877542" datatype="html">
+        <source>Experiencia profesional</source>
+        <target>Professional experience</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/resume/resume.html</context>
           <context context-type="linenumber">3,4</context>
@@ -568,6 +564,30 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
           <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="blogLocale" datatype="html">
+        <source>es-AR</source>
+        <target>en-US</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/blog/blog.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navBlog" datatype="html">
+        <source>Blog</source>
+        <target>Blog</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
     </body>

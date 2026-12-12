@@ -8,9 +8,9 @@ import { JOB_TITLE, Seo } from '../../services/seo';
 
 const DESCRIPTION = {
   'es-AR':
-    'AI Engineer y desarrollador Full-Stack (10+ años). Asistentes con IA, integraciones con LLMs (RAG, MCP) y automatizaciones para negocios con .NET y Angular.',
+    'AI Engineer y desarrollador Full-Stack (12+ años). Asistentes con IA, integraciones con LLMs (RAG, MCP) y automatizaciones para negocios con .NET y Angular.',
   'en-US':
-    'AI Engineer and Full-Stack Developer (10+ years). AI assistants, LLM integrations (RAG, MCP) and business automations with .NET and Angular.',
+    'AI Engineer and Full-Stack Developer (12+ years). AI assistants, LLM integrations (RAG, MCP) and business automations with .NET and Angular.',
 } as const;
 
 /** Página de inicio: las cuatro secciones del portfolio. */

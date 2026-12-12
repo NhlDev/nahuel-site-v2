@@ -14,14 +14,23 @@ const LANGS: Lang[] = ['es-AR', 'en-US'];
 export const JOB_TITLE = 'AI Engineer & Full-Stack Developer';
 
 export interface PageSeo {
-  /** Ruta de la página en cada idioma, sin el prefijo de idioma ('' es el inicio). */
-  paths: Record<Lang, string>;
+  /**
+   * Ruta de la página en cada idioma, sin el prefijo de idioma ('' es el inicio).
+   * Una página que existe en un solo idioma declara solo ese: no se emite hreflang a una traducción que no existe.
+   */
+  paths: Partial<Record<Lang, string>>;
+  /** Adónde manda el selector de idioma cuando la página no existe en el otro idioma (ruta sin prefijo; por defecto, el inicio). */
+  alternateFallback?: string;
+  /** Feed RSS de la página: se declara con <link rel="alternate" type="application/rss+xml"> */
+  feed?: { title: string; path: string };
   title: string;
   description: string;
   /** Ruta (sin el prefijo de idioma) de la imagen 1200×630 de la página; por defecto, la del sitio. */
   image?: string;
   imageAlt?: string;
   ogType?: 'profile' | 'website' | 'article';
+  /** Página que no debe indexarse (404): escribe `noindex` y no declara canonical ni hreflang. */
+  noindex?: boolean;
   /** Nodos extra de schema.org que se suman al grafo (Person y WebSite van siempre). */
   jsonLd?: Record<string, unknown>[];
 }
@@ -43,13 +52,14 @@ export class Seo {
 
   set(page: PageSeo): void {
     const other: Lang = this.locale === 'es-AR' ? 'en-US' : 'es-AR';
-    const canonical = this.url(this.locale, page.paths[this.locale]);
-    this.alternatePath.set(`/${URL_PREFIX[other]}/${page.paths[other]}`);
+    const canonical = this.url(this.locale, page.paths[this.locale] ?? '');
+    const otherPath = page.paths[other];
+    this.alternatePath.set(`/${URL_PREFIX[other]}/${otherPath ?? page.alternateFallback ?? ''}`);
 
     this.title.setTitle(page.title);
     this.tag('name', 'description', page.description);
     this.tag('name', 'author', contact.name);
-    this.tag('name', 'robots', 'index, follow');
+    this.tag('name', 'robots', page.noindex ? 'noindex' : 'index, follow');
 
     this.tag('property', 'og:site_name', 'Nahuel Alderete');
     this.tag('property', 'og:title', page.title);
@@ -62,7 +72,8 @@ export class Seo {
     this.tag('property', 'og:image:height', '630');
     this.tag('property', 'og:image:alt', page.imageAlt ?? page.title);
     this.tag('property', 'og:locale', OG_LOCALE[this.locale]);
-    this.tag('property', 'og:locale:alternate', OG_LOCALE[other]);
+    if (otherPath === undefined) this.meta.removeTag('property="og:locale:alternate"');
+    else this.tag('property', 'og:locale:alternate', OG_LOCALE[other]);
 
     this.tag('name', 'twitter:card', 'summary_large_image');
     this.tag('name', 'twitter:title', page.title);
@@ -70,24 +81,55 @@ export class Seo {
     this.tag('name', 'twitter:image', image);
     this.tag('name', 'twitter:image:alt', page.imageAlt ?? page.title);
 
+    if (page.noindex) {
+      this.document.head
+        .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+        .forEach((l: Element) => l.remove());
+    } else {
+      this.canonicalAndAlternates(page, canonical);
+    }
+
+    this.feedLink(page.feed);
+
+    this.jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [this.person(page.description), this.website(), ...(page.jsonLd ?? [])],
+    });
+  }
+
+  private canonicalAndAlternates(page: PageSeo, canonical: string): void {
     this.link('canonical', canonical);
     // Quita los hreflang de versiones anteriores (es-AR/en-US) que pudieran quedar en el HTML
     this.document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((l: Element) => l.remove());
     for (const lang of LANGS) {
-      this.link('alternate', this.url(lang, page.paths[lang]), HREFLANG[lang]);
+      const path = page.paths[lang];
+      if (path !== undefined) this.link('alternate', this.url(lang, path), HREFLANG[lang]);
     }
     // El inicio sin prefijo (/) redirige según el idioma del navegador: es el x-default que recomienda Google.
-    // Las páginas internas no tienen versión neutra, caen en español.
+    // Las páginas internas no tienen versión neutra, caen en español; si no existe en español, en el único idioma que tienen.
+    const esPath = page.paths['es-AR'];
     const xDefault =
-      page.paths['es-AR'] === '' ? `${SITE_URL}/` : this.url('es-AR', page.paths['es-AR']);
+      esPath === ''
+        ? `${SITE_URL}/`
+        : esPath !== undefined
+          ? this.url('es-AR', esPath)
+          : this.url(this.locale, page.paths[this.locale] ?? '');
     this.link('alternate', xDefault, 'x-default');
+  }
 
-    this.jsonLd({
-      '@context': 'https://schema.org',
-      '@graph': [this.person(page.description), this.website(), ...(page.jsonLd ?? [])],
-    });
+  private feedLink(feed?: { title: string; path: string }): void {
+    this.document.head
+      .querySelectorAll('link[rel="alternate"][type="application/rss+xml"]')
+      .forEach((l: Element) => l.remove());
+    if (!feed) return;
+    const link = this.document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('type', 'application/rss+xml');
+    link.setAttribute('title', feed.title);
+    link.setAttribute('href', this.url(this.locale, feed.path));
+    this.document.head.appendChild(link);
   }
 
   private person(description: string): Record<string, unknown> {

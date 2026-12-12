@@ -6,7 +6,8 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build:ui && npm run build:localize:prod
+# build:blog genera el índice y el HTML del blog desde content/blog (build:localize:prod ya lo corre como pre-script; se deja explícito)
+RUN npm run build:blog && npm run build:ui && npm run build:localize:prod
 
 # ---------- Runner ----------
 FROM node:24-alpine AS runner

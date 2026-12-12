@@ -107,7 +107,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="57282797178711054" datatype="html">
-        <source> Desarrollador Senior Full‑Stack con más de 10 años creando productos digitales web y mobile end‑to‑end de alto rendimiento. En el front me especializo en Angular (arquitectura escalable, optimización de performance y accesibilidad WCAG) e Ionic / React Native para experiencias móviles nativas. En el backend diseño e implemento APIs y microservicios robustos con Node.js y .NET (C#). Actualmente integro soluciones de Inteligencia Artificial aplicada (Python / TensorFlow / LLMs) para potenciar aplicaciones con búsquedas semánticas, automatizaciones y features inteligentes. Mi objetivo: transformar requerimientos de negocio en soluciones mantenibles, seguras y de alto impacto. </source>
+        <source> Desarrollador Senior Full‑Stack con más de 12 años creando productos digitales web y mobile end‑to‑end de alto rendimiento. En el front me especializo en Angular (arquitectura escalable, optimización de performance y accesibilidad WCAG) e Ionic / React Native para experiencias móviles nativas. En el backend diseño e implemento APIs y microservicios robustos con Node.js y .NET (C#). Actualmente integro soluciones de Inteligencia Artificial aplicada (Python / TensorFlow / LLMs) para potenciar aplicaciones con búsquedas semánticas, automatizaciones y features inteligentes. Mi objetivo: transformar requerimientos de negocio en soluciones mantenibles, seguras y de alto impacto. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about-me/about-me.html</context>
           <context context-type="linenumber">16</context>

@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Mailer } from '../../services/mailer';
 import { ContactMe } from './contact-me';
+import { contact } from '../../constant/profile';
 
 describe('ContactMe', () => {
   let component: ContactMe;
@@ -37,6 +38,14 @@ describe('ContactMe', () => {
 
   it('creates component', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('takes the contact data from the shared profile', () => {
+    expect(component.ownerEmail).toBe(contact.email);
+    expect(component.linkedInUrl).toBe(contact.linkedin);
+    expect(component.githubUrl).toBe(contact.github);
+    expect(component.metaFacts['es-AR'][1].text).toContain(contact.responseTime);
+    expect(component.metaFacts['en-US'][0].text).toContain(contact.timezone);
   });
 
   it('has forms module', () => {

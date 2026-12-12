@@ -1,0 +1,37 @@
+@use "../../../_mixins" as m;
+
+.not-found {
+  @include m.section;
+  // El header es fijo: el contenido arranca debajo
+  padding-top: calc(var(--header-height) + clamp(3rem, 10vw, 6rem));
+  min-height: 60vh;
+}
+
+.code {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+// Clase y no `h1`: la tipografía global de Material (.mat-typography h1) le ganaría al selector de elemento
+.not-found-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 52ch;
+  margin: 1.25rem 0 2rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  @include m.actions;
+}

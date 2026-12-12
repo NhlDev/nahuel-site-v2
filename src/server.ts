@@ -10,7 +10,7 @@ import { join } from 'node:path';
 
 import helmet from 'helmet';
 import compression from 'compression';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 import { createMcpRouter, createPublicMcpRouter } from './mcp/router';
 
@@ -113,6 +113,8 @@ app.use(
       },
     },
     crossOriginEmbedderPolicy: false,
+    // Con `no-referrer` los sitios de los productos no veían a nahuel.app como origen de las visitas
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   }),
 );
 
@@ -200,7 +202,7 @@ app.post('/api/contact', async (req, res) => {
       auth: { user, pass },
     });
 
-    const subject = `Contacto desde nahu-dev (${locale})`;
+    const subject = `Contacto desde nahuel.app (${locale})`;
     const text = `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`;
     const html = `<p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
 <p><strong>Email:</strong> ${escapeHtml(email)}</p>
@@ -329,11 +331,26 @@ for (const file of [
   });
 }
 
-// Añadir cabecera Vary para caches/CDN
-app.use((req, res, next) => {
-  res.setHeader('Vary', 'Accept-Language');
-  next();
-});
+// Feeds RSS del blog: scripts/build-blog.mjs los genera en public/blog/feed-<es|en>.xml (que se copia a cada locale)
+// y se exponen en las URLs que declaran las páginas: /es/blog/feed.xml y /en/blog/feed.xml
+for (const locale of SUPPORTED_LOCALES) {
+  app.get(`/${locale}/blog/feed.xml`, (req, res, next) => {
+    res.type('application/rss+xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600');
+    res.sendFile(
+      `blog/feed-${locale}.xml`,
+      { root: join(import.meta.dirname, `../browser/${locale}`) },
+      (err) => {
+        if (err) next(err);
+      },
+    );
+  });
+}
+
+// Las páginas HTML de /es y /en se pueden cachear en el CDN (Firebase Hosting) delante de Cloud Run:
+// el idioma va en la URL, no depende de la cabecera. Sin esto salen `private` y cada visita pega en el contenedor
+// (con arranques en frío de más de 10 s). Los assets estáticos y /api tienen su propia política.
+const HTML_CACHE_CONTROL = 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400';
 
 // /es-AR/… → /es/… y /en-US/… → /en/…
 app.use((req, res, next) => {
@@ -369,6 +386,9 @@ app.use((req, res, next) => {
       return DEFAULT_LOCALE;
     })();
     const target = `/${locale}${req.originalUrl}`;
+    // La respuesta depende de Accept-Language: ni el CDN ni el navegador pueden reusarla para otro idioma
+    res.setHeader('Vary', 'Accept-Language');
+    res.setHeader('Cache-Control', 'private, no-store');
     return res.redirect(302, target);
   }
   next();
@@ -395,6 +415,15 @@ app.use(
   }),
 );
 
+/** Respuestas HTML exitosas: cacheables por el CDN. Los 404 y los errores quedan como vienen. */
+function withHtmlCache(response: Response): Response {
+  const isHtml = response.headers.get('content-type')?.includes('text/html');
+  if (response.status !== 200 || !isHtml) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', HTML_CACHE_CONTROL);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 // SSR bajo cada prefijo de locale
 const isDevServer = process.env['NODE_ENV'] === 'development';
 
@@ -414,7 +443,7 @@ if (isDevServer) {
       angularApp
         .handle(req)
         .then((response) =>
-          response ? writeResponseToNodeResponse(response, res) : next(),
+          response ? writeResponseToNodeResponse(withHtmlCache(response), res) : next(),
         )
         .catch(next);
     });

@@ -2,19 +2,24 @@
   <div class="footer-inner">
     <span class="copy">© {{ currentYear }} Nahuel Alderete</span>
 
+    <nav class="site-links" aria-label="Blog">
+      <a [routerLink]="['/', blogSegment]" i18n="@@navBlog">Blog</a>
+    </nav>
+
     <nav class="products" i18n-aria-label="@@footerProductsLabel" aria-label="Productos propios">
-      <a href="https://controlup.com.ar/" target="_blank" rel="noopener noreferrer">Control Up</a>
+      @for (product of products; track product.slug; let last = $last) {
+      <a [routerLink]="['/', segment, product.slug]">{{ product.name }}</a>
+      @if (!last) {
       <span class="sep" aria-hidden="true">·</span>
-      <a href="https://chatbotup.com.ar/" target="_blank" rel="noopener noreferrer">Chatbot Up</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="https://comprobado.com.ar/" target="_blank" rel="noopener noreferrer">Comprobado</a>
+      }
+      }
     </nav>
 
     <nav class="social" aria-label="Social links">
       <!-- GitHub -->
       <a
         class="icon"
-        href="https://github.com/NhlDev"
+        [href]="contact.github"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
@@ -28,7 +33,7 @@
       <!-- LinkedIn -->
       <a
         class="icon"
-        href="https://www.linkedin.com/in/nahuel-alderete/"
+        [href]="contact.linkedin"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="LinkedIn"
@@ -42,7 +47,7 @@
       <!-- Email -->
       <a
         class="icon"
-        href="mailto:nahuel.ald@gmail.com"
+        [href]="'mailto:' + contact.email"
         aria-label="Email"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

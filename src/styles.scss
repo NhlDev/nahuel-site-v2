@@ -1,5 +1,6 @@
 @use "@angular/material" as mat;
 @use "./_mixins" as m;
+@use "./_prose";
 
 // ── Dark Theme Configuration (Default) ──
 $dark-theme: mat.define-theme(

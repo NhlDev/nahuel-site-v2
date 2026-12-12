@@ -1,0 +1,9 @@
+<section class="not-found" aria-labelledby="not-found-title">
+  <p class="code">404</p>
+  <h1 id="not-found-title" class="not-found-title">{{ texts.title }}</h1>
+  <p class="text">{{ texts.text }}</p>
+  <div class="actions">
+    <a mat-flat-button routerLink="/">{{ texts.home }}</a>
+    <a mat-stroked-button [routerLink]="['/', segment]">{{ texts.projects }}</a>
+  </div>
+</section>

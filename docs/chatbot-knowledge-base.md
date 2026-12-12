@@ -15,6 +15,7 @@
 - **LinkedIn:** https://www.linkedin.com/in/nahuel-alderete
 - **GitHub:** https://github.com/NhlDev
 - **Sitio web:** https://nahuel.app (disponible en español `/es/` e inglés `/en/`)
+- **Proyectos:** https://nahuel.app/es/proyectos (en inglés https://nahuel.app/en/projects): índice de sus tres productos propios, con una página de caso por cada uno (qué hace, cómo está hecho y stack)
 - **MCP público:** https://nahuel.app/api/mcp/public (servidor MCP de solo lectura con su perfil, experiencia, stack y proyectos; cualquier cliente MCP puede conectarse)
 - **Idiomas:** Español (nativo), Inglés (B2)
 - **Tiempo de respuesta habitual:** 24–48 h
@@ -22,7 +23,7 @@
 
 ## Resumen profesional
 
-Desarrollador Full-Stack con más de 10 años de experiencia creando productos web y
+Desarrollador Full-Stack con más de 12 años de experiencia creando productos web y
 mobile end-to-end, hoy enfocado en IA aplicada y automatización. Diseña y construye
 asistentes conversacionales con RAG, tool calling e integración con LLMs: su producto
 Chatbot Up (.NET, Gemini, pgvector) permite que una pyme atienda a
@@ -34,7 +35,7 @@ demo.
 
 ## Datos rápidos (highlights)
 
-- **10+ años** de experiencia profesional
+- **12+ años** de experiencia profesional
 - **15+ proyectos** desarrollados
 - **3 productos SaaS propios:** Chatbot Up, Control Up y Comprobado (antes ArcaSuite)
 - **5+ sectores/industrias** distintos (banca digital, salud, marketing digital,
@@ -58,7 +59,9 @@ demo.
 
 - **LLMs con Gemini:** integra LLMs en productos reales: asistentes con RAG y tool
   calling, y flujos que clasifican y analizan información con IA.
-- **Claude:** trabaja con Claude y Claude Code como asistente de desarrollo, con reglas
+- **Claude:** usa Claude Code a diario en su trabajo para Infocorp (skills y subagentes
+  propios, servidores MCP, flujo de planificar, construir y archivar con revisión humana) y en
+  sus proyectos propios, con reglas
   y contexto por repositorio (CLAUDE.md) y planes de trabajo por tarea.
 - **n8n:** automatiza procesos de negocio conectando servicios, datos y modelos de IA
   para eliminar tareas manuales repetitivas. Tiene el curso n8n Quickstart (2026).
@@ -103,71 +106,107 @@ Productos SaaS que Nahuel creó y desarrolla como fundador/desarrollador:
 
 Ordenada de la más reciente a la más antigua. Las fechas indican mes/año.
 
-### Infocorp Group — Desarrollador Fullstack (rol actual)
+### Infocorp Group — Desarrollador Full-Stack, contractor (rol actual)
 - **Período:** Diciembre 2025 – Actualidad
 - **Ubicación:** Uruguay (Remoto)
+- **Modalidad:** contractor full time: Nahuel presta servicios desde Argentina y los exporta
+  a Infocorp Group (Uruguay); no es empleado en relación de dependencia
 - **Nota:** segundo período en esta empresa (ver también el rol de 2021–2024 más abajo)
-- Integra un equipo de desarrollo multidisciplinario encargado de la evolución
-  estratégica de la plataforma de banca digital
-- Implementa nuevas funcionalidades end-to-end, orquestando soluciones desde el
-  backend en .NET hasta interfaces reactivas en Angular y React Native
-- Garantiza la excelencia operativa mediante la identificación y resolución
-  proactiva de incidencias (bugs) en entornos financieros críticos
-- Contribuye a la robustez del ecosistema bancario aplicando estándares de
-  calidad y patrones de diseño modernos
-- **Tecnologías:** .NET, Angular, React Native, TypeScript, C#
+- Desarrolla funcionalidades de punta a punta (de la base de datos a la interfaz) en una
+  plataforma de banca digital multipaís en modernización: banca en línea para personas,
+  back office de operación y servicios que los conectan con el core bancario
+- Operaciones bancarias: transferencias nacionales e internacionales, pago de servicios,
+  ahorro, inversión y solicitudes de crédito; seguridad de acceso (recuperación de
+  contraseña, bloqueo y desbloqueo); comunicación de transacciones (comprobantes, correo,
+  SMS, push y bandeja de mensajes)
+- Participa en el nuevo back office en Next.js y React (roles y permisos por país, alta de
+  personas, identidades, productos y auditoría)
+- Integraciones REST a través de un API gateway, autenticación con directorio corporativo
+  (LDAP / Active Directory) y SDKs de terceros; una sola implementación parametrizada por país
+- Extiende el producto base con herencia y configuración, sin modificar su núcleo
+- **Spec-Driven Development con OpenSpec:** cada cambio arranca con propuesta, diseño,
+  especificaciones con escenarios y tareas; al cerrarlo queda archivado como documentación viva
+- **Desarrollo con agentes de IA:** usa Claude Code a diario en un flujo de planificar,
+  construir y archivar; armó skills y subagentes propios (por ejemplo, uno que resuelve un
+  lote de bugs de punta a punta hasta la revisión previa al PR), conecta el agente al
+  repositorio y al gestor de trabajo por MCP, le da memoria persistente con las decisiones
+  del proyecto y deriva búsquedas a modelos más livianos para bajar costos. Hay revisión
+  humana en la propuesta y el diseño
+- Calidad y seguridad: quality gate de SonarQube en cada PR, checklists de revisión,
+  enmascarado de cuentas y tarjetas, permisos por rol y secretos fuera del repositorio;
+  entorno local reproducible con Docker en macOS
+- **Tecnologías:** C# / .NET, SQL Server, Angular, TypeScript, Next.js, React, Tailwind, Zod, Docker, SonarQube, Playwright, Azure DevOps, Claude Code, MCP, OpenSpec
 
-### Freelance — Desarrollador Front-End (actividad en curso)
+### Freelance — AI Engineer & Desarrollador Full-Stack (actividad en curso)
 - **Período:** Abril 2021 – Actualidad
-- **Ubicación:** Remoto
-- **Nota:** trabajo freelance en paralelo a sus roles en relación de dependencia,
-  orientado al sector salud
-- Desarrolló aplicaciones web y mobile multiplataforma orientadas al sector salud
-- Participó en el diseño e implementación de soluciones para instituciones médicas
-- Implementó gestión de turnos, historias clínicas y seguimiento de pacientes
-- Creó componentes reutilizables y navegación fluida
-- Integró servicios backend mediante APIs REST
-- Priorizó usabilidad y accesibilidad para perfiles de usuario clínicos
-- Contribuyó a la digitalización de procesos internos en centros de salud
-- **Tecnologías:** Angular 19, Ionic 8, TypeScript, APIs REST
+- **Ubicación:** Buenos Aires (Remoto)
+- **Nota:** en paralelo a su trabajo como contractor para Infocorp Group. Incluye sus
+  productos propios, desarrollos para clientes y pruebas de concepto. Los nombres de los
+  clientes y de las apps que no son públicas son confidenciales: si alguien los pregunta,
+  responder que no se publican
+- **Productos propios:** Chatbot Up (asistentes con RAG; .NET 10, Gemini, pgvector, MCP),
+  Comprobado (facturación electrónica de ARCA con API REST y servidor MCP) y Control Up
+  (gestión comercial para pymes; .NET 8, Angular, Capacitor). Ver "Productos propios"
+- **Cliente del sector salud:** migración de un sistema de información radiológica de una
+  aplicación de escritorio VB6 a una web app en Angular, y de su API de .NET Framework 4.8 a
+  ASP.NET Core sobre .NET 10 (Clean Architecture, tests de dominio, aplicación, arquitectura e
+  integración). También una app móvil de indicadores (Ionic / Capacitor), gestión de turnos,
+  historias clínicas y seguimiento de pacientes, y un webhook en Node.js que recibe eventos de
+  la API de WhatsApp Cloud y los reenvía a su sistema
+- **Desarrollo con agentes de IA:** Claude Code con reglas por repositorio (CLAUDE.md), planes
+  por tarea y skills propias (por ejemplo, una que porta y revisa endpoints de una API legacy)
+- **Visión por computadora:** entrenó un modelo de detección (YOLO) que identifica pozos,
+  fisuras y roturas en el asfalto con la cámara del celular, con inferencia en el dispositivo,
+  y trabaja en la API .NET 10 que recibe los hallazgos con cola offline y sincronización
+- **Hardware / IoT:** plugin de Capacitor para leer un sensor de suelo 7 en 1 por USB / RS485
+  (humedad, temperatura, conductividad, pH y NPK) y una app que georreferencia las mediciones
+  de nutrientes en un mapa
+- **MVP para un cliente:** venta de entradas y control de ingreso por QR (.NET 10, EF Core,
+  SQL Server, Angular, Capacitor), con impresión de tickets y validación atómica del QR ante
+  lecturas simultáneas
+- **Automatización con n8n:** pipeline de prospección (descubrimiento, enriquecimiento,
+  calificación con Gemini, aprobación manual y envío) para sus productos
+- **Observabilidad:** infraestructura propia con Docker para sus productos: Umami (analítica
+  sin cookies), Grafana + Loki (logs) y Uptime Kuma (disponibilidad)
+- **Tecnologías:** .NET 10, C#, Angular, Ionic / Capacitor, Node.js, Gemini, RAG / pgvector,
+  MCP, YOLO, n8n, Docker, Claude Code
 
 ### Scoutt Inc. — Desarrollador Front-End Angular
 - **Período:** Diciembre 2024 – Agosto 2025
 - **Ubicación:** Remoto
-- Participó en el desarrollo de una plataforma SaaS en Angular 19 para una
-  startup en etapa inicial
-- Construyó un MVP que ayuda a compañías a formar equipos de ingeniería,
-  utilizando IA para seleccionar candidatos
-- Implementó interfaces modernas y componentes reutilizables
-- Desarrolló lógica de integración con APIs
-- Priorizó velocidad de entrega, escalabilidad y experiencia de usuario
-- **Tecnologías:** Angular 19, TypeScript, APIs, IA
+- Desarrolló el frontend en Angular 19 de un MVP SaaS con IA para una startup de EE. UU.
+  que ayuda a empresas a armar equipos de ingeniería (candidatos, ubicaciones y stacks)
+- Integró la interfaz con microservicios en Java / Spring Boot que usaban Gemini para
+  recomendar equipos de ingeniería optimizados
+- Convirtió diseños de Figma en componentes reutilizables pixel-perfect
+- Trabajó en remoto con un equipo internacional, en inglés
+- **Tecnologías:** Angular 19, TypeScript, Figma, Java / Spring Boot (integración), Gemini
 
 ### Infocorp Group — Desarrollador Senior
 - **Período:** Junio 2021 – Diciembre 2024
 - **Ubicación:** Argentina
 - **Nota:** primer período en esta empresa
-- Brindó soporte técnico y realizó diagnóstico de errores en plataforma de
-  marketing digital
-- Trabajó con instituciones financieras de gran escala
-- Desarrolló integraciones nativas personalizadas para frameworks híbridos
-- Mejoró la interoperabilidad con servicios del dispositivo
-- Optimizó el rendimiento en funciones críticas
-- Garantizó estabilidad, escalabilidad y experiencia de usuario en entornos exigentes
+- Mantuvo y amplió Prisma Campaigns, la plataforma de marketing digital de Infocorp que
+  usan grandes instituciones financieras
+- Desarrolló integraciones de SDKs nativos (Android / iOS) y bridges para React Native e
+  Ionic, para que las apps móviles de los bancos consuman el módulo de marketing
+- Actuó como consultor técnico para clientes bancarios: diagnóstico de incidentes en
+  producción, coordinación con varios equipos y resolución estable
+- Mejoró la interoperabilidad con servicios del dispositivo y optimizó el rendimiento
 - **Tecnologías:** Ionic, React Native, JavaScript, TypeScript
 
 ### Flux IT — Desarrollador Front-End
 - **Período:** Septiembre 2020 – Junio 2021
 - **Ubicación:** Argentina
-- Desarrolló aplicaciones móviles híbridas multiplataforma
-- Participó en la creación de librerías internas
-- Desarrolló funcionalidades reutilizables y componentes visuales personalizados
-- Facilitó la estandarización del diseño y aceleró el desarrollo de nuevas apps
+- Desarrolló desde cero la app de home banking de la billetera virtual IUDU con Ionic y Angular
+- Creó una librería de componentes visuales reutilizables y una librería core para
+  autenticación, gestión de sesión y almacenamiento seguro
+- Esas librerías estandarizaron el diseño y aceleraron el desarrollo de nuevas apps
 - Aplicó buenas prácticas de arquitectura modular
 - Implementó control de versiones y documentación técnica
 - **Tecnologías:** Ionic 5, Angular, TypeScript, JavaScript
 
-### Kapsch Trafficom Argentina (a través de ITWarp) — Desarrollador .NET
+### Kapsch TrafficCom Argentina (a través de ITWarp) — Desarrollador .NET
 - **Período:** Enero 2020 – Junio 2020
 - **Ubicación:** Argentina
 - Realizó diagnóstico y resolución de bugs en proyectos basados en la
@@ -212,19 +251,28 @@ Ordenada de la más reciente a la más antigua. Las fechas indican mes/año.
 - **Tecnologías:** ASP.NET WebForms, ASP.NET MVC4, jQuery, Bootstrap 3, SQL
   Server, Entity Framework 6, Java
 
+## Blog
+
+El sitio tiene un blog técnico en https://nahuel.app/es/blog (español) y https://nahuel.app/en/blog (inglés),
+con feed RSS en /es/blog/feed.xml y /en/blog/feed.xml. Cada entrada es una nota técnica escrita por Nahuel sobre
+lo que aprende al construir sus productos (IA aplicada, MCP, RAG, facturación electrónica).
+
+- Entradas publicadas: todavía no hay (las primeras están en borrador). Si preguntan por el blog,
+  decí que está disponible y que pronto habrá entradas, sin inventar títulos ni temas.
+
 ## Preguntas frecuentes (FAQ)
 
 **¿Cuántos años de experiencia tiene Nahuel?**
-Más de 10 años de experiencia profesional como desarrollador, iniciando en Itrio S.A. en enero de 2014.
+Más de 12 años de experiencia profesional como desarrollador, iniciando en Itrio S.A. en enero de 2014.
 
 **¿En qué trabaja actualmente?**
-Es Desarrollador Fullstack en Infocorp Group (desde diciembre de 2025, remoto desde Uruguay), trabajando en la plataforma de banca digital con .NET, Angular y React Native. En paralelo mantiene un trabajo freelance para el sector salud desde 2021.
+Es Desarrollador Full-Stack contractor full time para Infocorp Group, empresa uruguaya (desde diciembre de 2025; trabaja en remoto desde Buenos Aires y exporta sus servicios), trabajando en una plataforma de banca digital con .NET, Angular y Next.js, con Spec-Driven Development (OpenSpec) y desarrollo con agentes de IA (Claude Code). En paralelo trabaja como freelance desde 2021: sus productos propios (Chatbot Up, Comprobado y Control Up), desarrollos para clientes (entre ellos la migración de un sistema del sector salud) y pruebas de concepto con visión por computadora y sensores de suelo.
 
 **¿Con qué tecnologías trabaja principalmente?**
 En IA: LLMs (Gemini, Claude), RAG, MCP, n8n y Python. Como base full-stack: .NET/C#, Angular, TypeScript, Node.js e Ionic / React Native.
 
 **¿Tiene experiencia con React o React Native?**
-Sí, usó React Native en Infocorp Group (rol actual y el período 2021–2024).
+Sí. En su rol actual en Infocorp Group trabaja con Next.js y React (con Tailwind, React Hook Form y Zod) en el nuevo back office, y usó React Native en Infocorp durante 2021–2024.
 
 **¿Tiene experiencia con bases de datos?**
 Sí, trabajó como administrador de SQL Server en Itrio S.A. (Prisma Medios de Pago) y usó ElasticSearch en Huenei IT Services.

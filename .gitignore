@@ -45,3 +45,7 @@ Thumbs.db
 
 # Vistas MCP Apps compiladas (npm run build:ui)
 /ui-dist
+
+# Blog: lo genera scripts/build-blog.mjs desde content/blog (sitemap.xml y llms.txt sí se commitean)
+/src/app/blog/generated
+/public/blog/feed-*.xml

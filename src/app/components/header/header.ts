@@ -1,13 +1,16 @@
 import { isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, PLATFORM_ID, inject, signal, ChangeDetectionStrategy, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
+import { BLOG_SEGMENT } from '../../blog/blog';
+import { PROJECTS_SEGMENT } from '../../constant/projects';
 import { Seo } from '../../services/seo';
 
 @Component({
   selector: 'app-header',
-  imports: [MatButtonModule, MatIconModule],
+  imports: [RouterLink, RouterLinkActive, MatButtonModule, MatIconModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -23,6 +26,9 @@ export class Header implements OnInit, OnDestroy {
   private observedSections = new Set<Element>();
   private platformId = inject(PLATFORM_ID);
   private seo = inject(Seo);
+  private router = inject(Router);
+  readonly projectsSegment = PROJECTS_SEGMENT[this.seo.locale];
+  readonly blogSegment = BLOG_SEGMENT;
 
   constructor() {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -99,10 +105,14 @@ export class Header implements OnInit, OnDestroy {
 
   scrollTo(anchor: string, event?: Event): void {
     const element = document.getElementById(anchor);
-    // En una página interna la sección no existe: se deja seguir el href, que con
-    // <base href="/es/"> lleva al inicio con el ancla (/es/#about-me).
-    if (!element) return;
     event?.preventDefault();
+    // En una página interna (proyectos, caso, 404) la sección no existe: se navega al inicio con el ancla
+    // y el router (anchorScrolling) se encarga de bajar hasta la sección.
+    if (!element) {
+      void this.router.navigate(['/'], { fragment: anchor });
+      this.activeSection.set(anchor);
+      return;
+    }
     element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     this.activeSection.set(anchor);
   }

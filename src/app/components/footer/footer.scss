@@ -16,7 +16,8 @@
     gap: 1rem 2rem;
   }
 
-  .products {
+  .products,
+  .site-links {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -37,6 +38,11 @@
         text-decoration-color: currentColor;
       }
     }
+  }
+
+  // Enlace suelto al blog: pegado a los productos, que son los que empujan el resto a la derecha
+  .site-links {
+    margin-right: 0;
   }
 
   .social {

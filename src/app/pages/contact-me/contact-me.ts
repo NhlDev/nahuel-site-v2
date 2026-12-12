@@ -10,8 +10,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { Mailer } from '../../services/mailer';
 import { CAPTCHA_KEY } from '../../constant';
+import { contact } from '../../constant/profile';
 
 declare const grecaptcha: any;
+
+/** `contact.location` es 'Buenos Aires, Argentina'; acá va abreviado ('Buenos Aires, AR'). */
+const LOCATION_SHORT = contact.location.replace('Argentina', 'AR');
 
 @Component({
   selector: 'app-contact-me',
@@ -30,7 +34,7 @@ declare const grecaptcha: any;
 })
 export class ContactMe {
   readonly locale = inject(LOCALE_ID);
-  readonly ownerEmail = 'nahuel.ald@gmail.com';
+  readonly ownerEmail = contact.email;
 
   private fb: FormBuilder = inject(FormBuilder);
 
@@ -40,18 +44,18 @@ export class ContactMe {
     message: ['', [Validators.required, Validators.minLength(10)]],
   });
 
-  linkedInUrl = 'https://www.linkedin.com/in/nahuel-alderete';
-  githubUrl = 'https://github.com/NhlDev';
+  linkedInUrl = contact.linkedin;
+  githubUrl = contact.github;
 
   metaFacts: Record<string, { icon: string; text: string }[]> = {
     'es-AR': [
-      { icon: 'location_on', text: 'Buenos Aires, AR (UTC−3)' },
-      { icon: 'schedule', text: 'Respuesta habitual: 24–48h' },
+      { icon: 'location_on', text: `${LOCATION_SHORT} (${contact.timezone})` },
+      { icon: 'schedule', text: `Respuesta habitual: ${contact.responseTime}` },
       { icon: 'work', text: 'Disponibilidad: Part/Full‑time' },
     ],
     'en-US': [
-      { icon: 'location_on', text: 'Buenos Aires, AR (UTC−3)' },
-      { icon: 'schedule', text: 'Typical response: 24–48h' },
+      { icon: 'location_on', text: `${LOCATION_SHORT} (${contact.timezone})` },
+      { icon: 'schedule', text: `Typical response: ${contact.responseTime}` },
       { icon: 'work', text: 'Availability: Part/Full‑time' },
     ]
   };
